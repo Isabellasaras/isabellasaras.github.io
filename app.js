@@ -27,7 +27,7 @@ const go=i=>{location.hash=i<0?'machine':P[i].id};
 const apply=()=>{const i=P.findIndex(p=>'#'+p.id==location.hash);if(i==sel)return;sel=i;hov=-1;hm='';pickT=0;document.body.classList.toggle('det',i>=0);{const b=$('nav').querySelector(i<0?'#bk':`[data-p="${i}"]`);$('nav').querySelectorAll('[aria-current]').forEach(q=>q.removeAttribute('aria-current'));b.setAttribute('aria-current','page');if(innerWidth<540)$('nav').scrollTo({left:b.offsetLeft-18,behavior:'smooth'})}
   if(i>=0){const p=P[i];$('pt').textContent=p.title;$('pd').textContent=p.date;$('px').textContent=p.text;$('ph').hidden=p.id!='crane';
     $('pl').innerHTML=p.parts.map(a=>`<button data-d="${a[0]}">${esc(a[1])}<small>${esc(a[2])}</small></button>`).join('');$('panel').scrollTop=0;if(G.ready)G.moons(i)}};
-$('bk').onclick=$('hm').onclick=()=>go(-1);$('st').onclick=()=>go(0);$('pv').onclick=()=>go((sel+P.length-1)%P.length);$('nx').onclick=()=>go((sel+1)%P.length);
+$('bk').onclick=$('bh').onclick=$('hm').onclick=()=>go(-1);$('st').onclick=()=>go(0);$('pv').onclick=()=>go((sel+P.length-1)%P.length);$('nx').onclick=()=>go((sel+1)%P.length);
 addEventListener('hashchange',apply);
 addEventListener('keydown',e=>{if($('dlg').open||$('all').open)return;if(e.key=='Escape'&&sel>=0){go(-1);return}if(sel>=0&&e.key=='ArrowRight')$('nx').click();if(sel>=0&&e.key=='ArrowLeft')$('pv').click()});
 $('pl').addEventListener('pointerover',e=>{const b=e.target.closest('[data-d]');hm=b?b.dataset.d:''});$('pl').addEventListener('pointerleave',()=>{hm=''});

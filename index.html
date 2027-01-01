@@ -27,6 +27,7 @@ body::before{content:"";position:fixed;inset:0 auto 0 0;width:calc(var(--sb) + 9
 .det #panel{transform:none;opacity:1;visibility:visible}
 #panel h2{font-size:32px;line-height:1.08;font-weight:600;margin:20px 0 4px}#panel .dt{color:var(--brass)}#panel .tx{margin:14px 0 18px;color:#d3d6db}
 .row{display:flex;gap:8px;flex-wrap:wrap}.b{min-height:42px;padding:0 14px;border:1px solid #4a5059;border-radius:3px;background:#15181c;display:inline-flex;align-items:center;font-weight:500;transition:.15s}.b:hover{border-color:var(--hot);background:#1d2126}
+#bh{margin-left:auto;border-color:var(--hot);color:#ff8ade}#bh:hover{background:var(--hot);color:#16050f}
 #ph{width:100%;border-radius:3px;display:block;margin-bottom:18px}
 #pl{display:grid;border-top:1px solid var(--line)}#pl button{padding:9px 4px 9px 0;border-bottom:1px solid var(--line);line-height:1.3;transition:padding .15s}#pl small{display:block;color:var(--steel);font-size:14px;margin-top:1px}
 #pl button:hover,#pl button.on{padding-left:10px;box-shadow:inset 3px 0 var(--hot)}
@@ -56,11 +57,11 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
 <header class="ui" id="id"><h1><button id="hm" aria-label="Isabella Saras, home">Isabella Saras</button></h1><p>Mechanical engineering, Penn State, class of 2030</p></header>
 <nav class="ui" id="nav" aria-label="Projects"></nav>
 <div class="ui" id="tip"><span>Click any project to open it. Drag to spin the machine.</span><button class="b" id="st">Start with the drill press vise</button></div>
-<aside class="ui" id="panel" aria-live="polite"><div class="row"><button class="b" id="pv">Previous project</button><button class="b" id="nx">Next project</button></div>
+<aside class="ui" id="panel" aria-live="polite"><div class="row"><button class="b" id="pv" aria-label="Previous project">Previous</button><button class="b" id="nx" aria-label="Next project">Next</button><button class="b" id="bh">Back to home</button></div>
 <h2 id="pt"></h2><p class="dt" id="pd"></p><p class="tx" id="px"></p><img id="ph" alt="The finished model crane on a workbench, with a black truss tower and arm" hidden><div id="pl"></div></aside>
 <p class="ui" id="ctl">Click any part to see its drawing</p>
 <div id="ld"><span>Assembling</span><b><i id="lb"></i></b></div>
 <dialog id="dlg" aria-labelledby="dt"><div class="bar"><h2 id="dt"></h2><button class="b" id="dp">Previous</button><button class="b" id="dn">Next</button><button class="b" id="dz">Zoom in</button><button class="b" id="dc">Close</button></div><div class="v" id="vw" tabindex="0"><img id="di" alt=""></div></dialog>
 <dialog id="all" aria-label="Every drawing"><div class="bar"><h2>Every drawing</h2><button class="b" id="ac">Close</button></div><div id="ag"></div></dialog>
-<script src="three.min.js"></script><script src="data.js"></script><script src="parts.js"></script><script src="app.js"></script>
+<script src="three.min.js"></script><script src="data.js"></script><script src="parts.js"></script><script src="app.js?v=2"></script>
 </body></html>
